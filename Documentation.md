@@ -11,7 +11,6 @@
 
 ### Интернет-ресурсы
 
-* [HPE GitHub Resources](https://github.com/cbsudux/awesome-human-pose-estimation)
 * [Mediapipe](https://chuoling.github.io/mediapipe/)
 * [A 2019 guide to Human Pose Estimation with Deep Learning](https://nanonets.com/blog/human-pose-estimation-2d-guide/#deeppose)
 * [OpenPose CV](https://github.com/opencv/opencv/blob/master/samples/dnn/openpose.py)
