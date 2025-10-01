@@ -15,11 +15,11 @@
 * [Mediapipe](https://chuoling.github.io/mediapipe/)
 * [A 2019 guide to Human Pose Estimation with Deep Learning](https://nanonets.com/blog/human-pose-estimation-2d-guide/#deeppose)
 * [OpenPose CV](https://github.com/opencv/opencv/blob/master/samples/dnn/openpose.py)
-*
+* 
 
 ### Датасеты
 
 * [Hatha Yoga Asanas and its benefits Kaggle](https://www.kaggle.com/datasets/shreesurya/yoga-asanas-and-its-benefits/data)
 * [Yoga_Poses-Dataset GitHub](https://github.com/Manoj-2702/Yoga_Poses-Dataset)
 * [Yoga Vid Collected Kaggle](https://www.kaggle.com/datasets/pulaksarmah/yoga-videos)
-*
+* [Yoga-82 Kaggle](https://www.kaggle.com/datasets/akashrayhan/yoga-82/data)
