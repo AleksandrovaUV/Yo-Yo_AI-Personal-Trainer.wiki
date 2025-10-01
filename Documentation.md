@@ -15,7 +15,8 @@
 * [Mediapipe](https://chuoling.github.io/mediapipe/)
 * [A 2019 guide to Human Pose Estimation with Deep Learning](https://nanonets.com/blog/human-pose-estimation-2d-guide/#deeppose)
 * [OpenPose CV](https://github.com/opencv/opencv/blob/master/samples/dnn/openpose.py)
-* 
+* [Real-time Human Pose Estimation](https://medium.com/tensorflow/real-time-human-pose-estimation-in-the-browser-with-tensorflow-js-7dd0bc881cd5)
+*
 
 ### Датасеты
 
