@@ -1,6 +1,6 @@
 Welcome to the Yo-Yo_Personal_Trainer wiki!
 
-## Contest
+## Contents
 
 * [About This Project](https://github.com/AleksandrovaUV/Yo-Yo_Personal_Trainer/wiki/About-This-Project)
 * [Documentation](https://github.com/AleksandrovaUV/Yo-Yo_Personal_Trainer/wiki/Documentation)
