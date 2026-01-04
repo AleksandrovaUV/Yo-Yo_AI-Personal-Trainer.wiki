@@ -8,7 +8,7 @@
 
 #### Свёрточные сети
 
-Основная цель свертки в случае сверточных нейронных сетей (СNN) - извлечь элементы из входного изображения. Каждое изображение может быть представлено в виде матрицы значений пикселей. Изображение со стандартной цифровой камеры будет иметь три канала - красный, зеленый и синий. Их можно представить как три 2d-матрицы, расположенные друг над другом (по одной для каждого цвета), каждая из которых имеет значения пикселей в диапазоне от 0 до 255. Конечное целое число этого вычисления формирует единственный элемент выходной матрицы:  
+Основная цель **свертки** в случае сверточных нейронных сетей (СNN) - извлечь элементы из входного изображения. Каждое изображение может быть представлено в виде матрицы значений пикселей. Изображение со стандартной цифровой камеры будет иметь три канала - красный, зеленый и синий. Их можно представить как три 2d-матрицы, расположенные друг над другом (по одной для каждого цвета), каждая из которых имеет значения пикселей в диапазоне от 0 до 255. Конечное целое число этого вычисления формирует единственный элемент выходной матрицы:  
 
 $$\begin{aligned}
 S(𝑖, 𝑗) = (𝐼 ∗ 𝐾)(𝑖,𝑗) = \sum_{m}\sum_{n} 𝐼(𝑖 +𝑚,𝑗+𝑛)*𝐾(𝑚,𝑛),
@@ -23,7 +23,7 @@ S(i,j)— результат свёртки в точке (i,j).
 Значение 1 в ядре позволяет фильтровать яркость, в то время как -1 выделяет темноту, а 0 - серое от исходного изображения, когда фильтр скользит сверху. В приведенном выше примере использовалось значение шага, равное 1, что означает, что фильтр перемещается по горизонтали и вертикали на один пиксель. В этом примере значения фильтра уже были определены в свертке. Целью сверточной нейронной сети является изучение количества фильтров. Они рассматриваются 
 как  параметры,  которые  сеть  изучает  с  помощью  обратного  распространения. [Источник](https://libeldoc.bsuir.by/bitstream/123456789/37478/1/[Alekhin_Svertka](https://libeldoc.bsuir.by/bitstream/123456789/37478/1/Alekhin_Svertka.pdf).pdf)
 
-Слой пулинга (Pooling) уменьшает карт признаков (feature maps), полученных после сверточных слоев, сохраняя важные признаки и уменьшая вычислительную сложность. Он «скользит» по карте признаков фильтром (обычно 2×2) и сворачивает информацию внутри окна в одно значение.
+**Слой пулинга (Pooling)** уменьшает карт признаков (feature maps), полученных после сверточных слоев, сохраняя важные признаки и уменьшая вычислительную сложность. Он «скользит» по карте признаков фильтром (обычно 2×2) и сворачивает информацию внутри окна в одно значение.
 
 Для входа размером $𝑛_ℎ × 𝑛_𝑤 × 𝑛_𝑐$, выход имеет вид
 
@@ -104,9 +104,208 @@ print("Global Max Pooling Output:", gm_output.numpy())
 print("Global Average Pooling Output:", ga_output.numpy())
 ```
 
+[Источник](https://www.geeksforgeeks.org/deep-learning/cnn-introduction-to-pooling-layer/)
+
+**Полносвязные слои** находятся в конце сети и соединяют все нейроны предыдущего слоя с каждым нейроном текущего слоя. Полносвязный слой выполняет финальное принятие решения в нейронной сети.  
+
+Каждый нейрон FC‑слоя выполняет три операции:
+
+1. Умножение входного вектора на веса
+
+$$\begin{aligned}
+z = W \cdot x
+\end{aligned}$$
+
+2. Добавление смещения (bias)
+
+$$\begin{aligned}
+z = W \cdot x + b
+\end{aligned}$$
+
+3. Применение функции активации 
+
+$$\begin{aligned}
+a = f(z)
+\end{aligned}$$
+
+Где:
+- x - входной вектор,
+- W - матрица весов,
+- b - вектор смещений,
+- f - активация (ReLU, sigmoid, softmax и др.).
+
 <img width="700" height="335" alt="image" src="https://github.com/user-attachments/assets/be70a89b-547b-4f7b-bb54-b8d1f1e203bd" />
 
-[Источник](https://www.geeksforgeeks.org/deep-learning/cnn-introduction-to-pooling-layer/)
+**Padding** (паддинг) - это техника, при которой вокруг входного изображения или карты признаков добавляются дополнительные пиксели, чаще всего нули, перед выполнением свёртки. Это делается для того, чтобы сохранить пространственные размеры после свёртки, не терять информацию по краям изображения и  контролировать размер выходной карты признаков.
+
+#### Feature Pyramid Network
+
+Основная проблема традиционных сверточных сетей заключается в том, что глубокие слои содержат богатую семантическую информацию, но обладают низким пространственным разрешением, из-за чего плохо справляются с обнаружением мелких объектов. **Feature Pyramid Network (FPN)** решает эту проблему, объединяя высокоуровневые семантические признаки из глубоких слоёв с детализированными пространственными признаками из ранних слоёв, создавая многоуровневую пирамиду признаков, пригодную для обработки объектов разных масштабов.
+
+FPN строит пирамиду признаков с помощью двух путей: прямого (bottom‑up), который является обычным движением по CNN, и обратного (top‑down), который восстанавливает более высокое разрешение, добавляя семантическую информацию сверху вниз. 
+
+<img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/06a1afa8-ebf9-4d1d-ad55-0ab4ced9264b" />
+
+
+**Как работает FPN?**  
+
+Backbone Network.  
+Стандартная сверточная нейронная сеть обрабатывает входное изображение и формирует карты признаков на нескольких уровнях/разрешениях, захватывая детали от мелких к крупным.
+
+Top-Down Pathway (апсемплирование).   
+Высокоуровневые (семантические, низкого разрешения) признаки постепенно увеличиваются (upsample) на каждом шаге.
+
+Lateral Connections.  
+На каждом уровне апсемплированные признаки объединяются (обычно сложением) с признаками соответствующего уровня в backbone‑сети. Это позволяет FPN объединять мелкие детали с семантическим контекстом.
+
+Output Pyramid.  
+Результатом является серия карт признаков ("пирамида"), каждая на своём масштабе и каждая богатая как контекстом, так и деталями.
+
+**Математическое представление:**
+
+$$\begin{aligned}
+P_i = \text{Upsample}(P_{i+1}) + \text{Conv}_{1\times1}(C_i)
+\end{aligned}$$
+
+#### keypoint detection vs. segmentation vs. detection
+
+<img width="1342" height="510" alt="image" src="https://github.com/user-attachments/assets/eb68bc85-b941-4f8c-be11-a01b2c02cbe7" />
+
+[Источник](https://blog.roboflow.com/object-detection-vs-image-classification-vs-keypoint-detection/)
+
+Object Detection: deep learning-based approaches like convolutional neural networks (CNNs), R-CNN, and YOLO.  
+Keypoint: defines spatial locations or points that stand out in an image, like key parts of our faces (nose tip, eyebrow, lips) or key points of our body (joints, hips, elbow)
+Segmentation:  the process of partitioning an image or video into meaningful regions to identify and differentiate objects or regions of interest.
+
+### OpenCV (аугментации, фильтры, преобразования)
+
+OpenCV - это библиотека компьютерного зрения, которая предоставляет огромный набор инструментов для обработки изображений. 
+
+Аугментации - это искусственные изменения изображения, которые увеличивают разнообразие данных. Они помогают моделям лучше обобщать и не переобучаться.
+
+```python
+import cv2
+import numpy as np
+
+img = cv2.imread("image.jpg")
+
+def rotate(img, angle):
+    h, w = img.shape[:2]
+    M = cv2.getRotationMatrix2D((w//2, h//2), angle, 1.0)
+    return cv2.warpAffine(img, M, (w, h))
+
+def scale(img, fx, fy):
+    return cv2.resize(img, None, fx=fx, fy=fy, interpolation=cv2.INTER_LINEAR)
+
+def flip(img, mode):
+    # mode: 0 – вертикально, 1 – горизонтально, -1 – оба направления
+    return cv2.flip(img, mode)
+
+def translate(img, tx, ty):
+    M = np.float32([[1, 0, tx], [0, 1, ty]])
+    h, w = img.shape[:2]
+    return cv2.warpAffine(img, M, (w, h))
+
+def affine_transform(img, pts1, pts2):
+    M = cv2.getAffineTransform(pts1, pts2)
+    h, w = img.shape[:2]
+    return cv2.warpAffine(img, M, (w, h))
+
+def perspective_transform(img, pts1, pts2):
+    M = cv2.getPerspectiveTransform(pts1, pts2)
+    h, w = img.shape[:2]
+    return cv2.warpPerspective(img, M, (w, h))
+
+def adjust_brightness_contrast(img, alpha=1.0, beta=0):
+    # alpha — контраст, beta — яркость
+    return cv2.convertScaleAbs(img, alpha=alpha, beta=beta)
+
+def add_gaussian_noise(img, mean=0, sigma=20):
+    noise = np.random.normal(mean, sigma, img.shape).astype(np.float32)
+    noisy = img.astype(np.float32) + noise
+    return np.clip(noisy, 0, 255).astype(np.uint8)
+
+def blur(img, k=5):
+    return cv2.blur(img, (k, k))
+
+def gaussian_blur(img, k=5):
+    return cv2.GaussianBlur(img, (k, k), 0)
+
+def median_blur(img, k=5):
+    return cv2.medianBlur(img, k)
+
+def bilateral(img, d=9, sigmaColor=75, sigmaSpace=75):
+    return cv2.bilateralFilter(img, d, sigmaColor, sigmaSpace)
+
+def sobel(img):
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    sx = cv2.Sobel(gray, cv2.CV_64F, 1, 0)
+    sy = cv2.Sobel(gray, cv2.CV_64F, 0, 1)
+    return cv2.magnitude(sx, sy)
+
+def laplacian(img):
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    return cv2.Laplacian(gray, cv2.CV_64F)
+
+def canny(img, t1=100, t2=200):
+    return cv2.Canny(img, t1, t2)
+
+def resize(img, w, h):
+    return cv2.resize(img, (w, h))
+```
+
+### PIL / torch
+
+PIL (Pillow) - библиотека для работы с изображениями в Python: открытие, сохранение, базовые преобразования.
+
+```python
+from PIL import Image, ImageEnhance, ImageFilter
+
+img = Image.open("image.jpg")
+
+img_resized = img.resize((256, 256))
+img_rot = img.rotate(45)
+img_flip = img.transpose(Image.FLIP_LEFT_RIGHT)
+img_crop = img.crop((50, 50, 200, 200))
+ImageEnhance.Brightness(img).enhance(1.5)
+ImageEnhance.Contrast(img).enhance(0.8)
+ImageEnhance.Color(img).enhance(2.0)
+img_blur = img.filter(ImageFilter.GaussianBlur(3))
+img_edge = img.filter(ImageFilter.FIND_EDGES)
+```
+
+torchvision.transforms - модуль PyTorch, который предоставляет готовые аугментации и преобразования, совместимые с тензорами PyTorch.
+
+```python
+from torchvision import transforms
+transforms.ToTensor()
+transforms.Normalize(mean=[0.485, 0.456, 0.406],
+                     std=[0.229, 0.224, 0.225])
+
+transforms.Resize((256, 256))
+transforms.CenterCrop(224)
+transforms.RandomCrop(224)
+transforms.RandomRotation(30)
+transforms.RandomHorizontalFlip(p=0.5)
+transforms.RandomVerticalFlip(p=0.5)
+transforms.RandomAffine(
+    degrees=20,
+    translate=(0.1, 0.1),
+    scale=(0.8, 1.2),
+    shear=10
+)
+transforms.ColorJitter(
+    brightness=0.3,
+    contrast=0.3,
+    saturation=0.3,
+    hue=0.1
+)
+transforms.RandAugment()
+transforms.AutoAugment()
+transforms.AugMix()
+
+```
+
 
 ## Используемые ресурсы
 
