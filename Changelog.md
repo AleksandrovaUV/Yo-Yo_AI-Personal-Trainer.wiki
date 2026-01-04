@@ -1,5 +1,11 @@
 This is a changelog!
 
+### 04.01.2026
+
+* adding notes
+* completing roadmap section 1
+* adding augmentation pipeline
+
 ### 24.12.2025
 
 * Adding the roadmap
