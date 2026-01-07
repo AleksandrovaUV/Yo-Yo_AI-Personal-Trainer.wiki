@@ -4,6 +4,8 @@
 
 ## What are the main limitations of your chosen model, and how do they affect your system’s performance?  
 
+We are current;y using a single-person model, which limits significantly the possibilities ofthe model in favour for optimization.
+
 ## How does your model handle partial occlusions or missing keypoints in real-world scenarios?  
 
 ## What preprocessing steps do you apply to the keypoints before feeding them into the classifier? 
