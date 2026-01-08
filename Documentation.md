@@ -403,6 +403,9 @@ $$\begin{aligned}
 ### Интернет-ресурсы
 
 * [Mediapipe](https://chuoling.github.io/mediapipe/)
+* [Mediapipe model Documentation](https://storage.googleapis.com/mediapipe-assets/Model%20Card%20BlazePose%20GHUM%203D.pdf)
+* [Mediapipe Official Python Code Guide](https://colab.research.google.com/github/googlesamples/mediapipe/blob/main/examples/pose_landmarker/python/%5BMediaPipe_Python_Tasks%5D_Pose_Landmarker.ipynb)
+* [Mediapipe Full Guide](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker/python)
 * [A 2019 guide to Human Pose Estimation with Deep Learning](https://nanonets.com/blog/human-pose-estimation-2d-guide/#deeppose)
 * [OpenPose CV](https://github.com/opencv/opencv/blob/master/samples/dnn/openpose.py)
 * [Real-time Human Pose Estimation](https://medium.com/tensorflow/real-time-human-pose-estimation-in-the-browser-with-tensorflow-js-7dd0bc881cd5)
