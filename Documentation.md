@@ -398,6 +398,7 @@ $$\begin{aligned}
 * [Keep it SMPL: Automatic Estimation of 3D Human Pose and Shape from a Single Image](https://files.is.tue.mpg.de/black/papers/BogoECCV2016.pdf)
 * [3D HumanPose Estimation = 2D Pose Estimation + Matchin](https://openaccess.thecvf.com/content_cvpr_2017/papers/Chen_3D_Human_Pose_CVPR_2017_paper.pdf)
 * [Kresovic, Milan & Nguyen, Thong. (2021). Bottom-up approaches for multi-person pose estimation and it's applications: A brief review. 10.48550/arXiv.2112.11834.](https://www.researchgate.net/publication/357267979_Bottom-up_approaches_for_multi-person_pose_estimation_and_it's_applications_A_brief_review)
+* [Lin, W.-C.; Tu, Y.-C.; Lin, H.-Y.; Tseng, M.-H. A Comparison of Deep Learning Techniques for Pose Recognition in Up-and-Go Pole Walking Exercises Using Skeleton Images and Feature Data. Electronics 2025, 14, 1075. https://doi.org/10.3390/electronics14061075](https://www.mdpi.com/3215864)
 
 ### Интернет-ресурсы
 
