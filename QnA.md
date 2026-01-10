@@ -1,36 +1,40 @@
-## Why HPE?
+### Why HPE?
 
-## Why did you choose this specific pose estimation architecture?  
+### Why did you choose this specific pose estimation architecture?  
 
-## What are the main limitations of your chosen model, and how do they affect your system’s performance?  
+### What poses do you classify for you project?
 
-We are current;y using a single-person model, which limits significantly the possibilities ofthe model in favour for optimization.
+### Is this model real-time? If yes, what limitations occured during thie implimentation?
 
-## How does your model handle partial occlusions or missing keypoints in real-world scenarios?  
+### What are the main limitations of your chosen model, and how do they affect your system’s performance?  
 
-## What preprocessing steps do you apply to the keypoints before feeding them into the classifier? 
+We are currently using a single-person model, which limits significantly the possibilities ofthe model in favour for optimization.
+
+### How does your model handle partial occlusions or missing keypoints in real-world scenarios?  
+
+### What preprocessing steps do you apply to the keypoints before feeding them into the classifier? 
  
-## How do you ensure that your classifier is invariant to scale, rotation, and different body proportions?  
+### How do you ensure that your classifier is invariant to scale, rotation, and different body proportions?  
 
-## How do you evaluate the quality of the pose estimation component independently from the classifier?
+### How do you evaluate the quality of the pose estimation component independently from the classifier?
 
-## How do you ensure that your dataset is representative of different body types, skill levels, and camera angles?  
+### How do you ensure that your dataset is representative of different body types, skill levels, and camera angles?  
 
-## How do you handle class imbalance in your dataset?  
+### How do you handle class imbalance in your dataset?  
 
-## How do you encode the skeleton structure for your classifier?  
+### How do you encode the skeleton structure for your classifier?  
 
-## What features derived from keypoints turned out to be the most informative?  
+### What features derived from keypoints turned out to be the most informative?  
 
-## How do you prevent overfitting given the relatively small dataset?  
+### How do you prevent overfitting given the relatively small dataset?  
 
-## What optimizations did you apply to achieve real-time or near real-time performance?  
+### What optimizations did you apply to achieve real-time or near real-time performance?  
 
-## How does your system handle unusual camera angles or poor lighting conditions?  
+### How does your system handle unusual camera angles or poor lighting conditions?  
 
-## What failure cases did you identify during testing?  
+### What failure cases did you identify during testing?  
 
-## What improvements would you prioritize if you had more time or resources?  
+### What improvements would you prioritize if you had more time or resources?  
 
-## What are the main research challenges in pose estimation for yoga specifically?
+### What are the main research challenges in pose estimation for yoga specifically?
 
