@@ -1,3 +1,15 @@
+### What is our current goal with the project?
+
+The goal of our project is for a programm to have an ability to identify main keypoints of a human's body on a photo or video timeline and classify those poses into several yoga poses, including the following:
+
+* Mountain pose
+* Tree pose
+* Downward-facing dog
+* Upward-facing dog
+* Cat pose
+
+Those poses target a spectrum of human poses, be it standing, bending or lying down.
+
 ### Why HPE?
 
 ### Why did you choose this specific pose estimation architecture?  
