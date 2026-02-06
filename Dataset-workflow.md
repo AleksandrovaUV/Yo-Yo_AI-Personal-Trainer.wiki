@@ -239,6 +239,11 @@ MoveNet | Top‑down | Ультра‑быстрая мобильная моде
 3. Добавление новых точек или удаление существующих;
 4. Сохранение координат измененных ключевых точек;
 
+Рисунок n. Тестовый UI интерактивного модуля с предразмеченными точками.
+
+<img src="https://github.com/user-attachments/assets/2799aef2-1346-440b-8104-71c9dc7e46d9" alt="Интерактивный модуль" width="400"/>
+
+
 [Приложение (код)](https://github.com/AleksandrovaUV/Yo-Yo_AI-Personal-Trainer/blob/main/data_annotation/interactive_module.py)
 
 ## Эксперимент
