@@ -435,6 +435,7 @@ $$\begin{aligned}
 * [3D HumanPose Estimation = 2D Pose Estimation + Matchin](https://openaccess.thecvf.com/content_cvpr_2017/papers/Chen_3D_Human_Pose_CVPR_2017_paper.pdf)
 * [Kresovic, Milan & Nguyen, Thong. (2021). Bottom-up approaches for multi-person pose estimation and it's applications: A brief review. 10.48550/arXiv.2112.11834.](https://www.researchgate.net/publication/357267979_Bottom-up_approaches_for_multi-person_pose_estimation_and_it's_applications_A_brief_review)
 * [Lin, W.-C.; Tu, Y.-C.; Lin, H.-Y.; Tseng, M.-H. A Comparison of Deep Learning Techniques for Pose Recognition in Up-and-Go Pole Walking Exercises Using Skeleton Images and Feature Data. Electronics 2025, 14, 1075. https://doi.org/10.3390/electronics14061075](https://www.mdpi.com/3215864)
+* []()
 
 ### Интернет-ресурсы
 
@@ -445,7 +446,11 @@ $$\begin{aligned}
 * [A 2019 guide to Human Pose Estimation with Deep Learning](https://nanonets.com/blog/human-pose-estimation-2d-guide/#deeppose)
 * [OpenPose CV](https://github.com/opencv/opencv/blob/master/samples/dnn/openpose.py)
 * [Real-time Human Pose Estimation](https://medium.com/tensorflow/real-time-human-pose-estimation-in-the-browser-with-tensorflow-js-7dd0bc881cd5)
-*
+* [AI Human Pose Estimation: Yoga Pose Detection and 
+Correction ](https://d1wqtxts1xzle7.cloudfront.net/96562653/[IJISRT22MAY619-libre.pdf](https://d1wqtxts1xzle7.cloudfront.net/96562653/IJISRT22MAY619-libre.pdf?1672387622=&response-content-disposition=inline%3B+filename%3DAI_Human_Pose_Estimation_Yoga_Pose_Detec.pdf&Expires=1771161187&Signature=E~mEQ4ioNVE~yScqjTwKaDZAkwTBtWrQU847iGAkjKjCmf2RuZnAB3mYV99IBI7Zu573ed36NlA3Hiz8nbsRYAdKTIOpa~RK1bkZziJ2EhS-YRoZZryJ4vXjvWwQtrBHTBTZ5~l8tuiQC6dMPzeC0UHBao26Ktku086TlDYAFqMpk6~bRZypdYummo3vQswh1WHD1UQOOQe6PfDKJEWf7JyDMp0kYL~eKQvMacKU-7pWCSndlDkkNDEMfDHaPymeluK0vl-hGHNzedPJ-J47ZAcJp0SsF0BN3jE4CH1jY4XE1-rHxe1IPWulG3IRbvT~ecSpeSK-PsvzvIn3lG-BDQ__&Key-Pair-Id=APKAJLOHF5GGSLRBV4ZA)?1672387622=&response-content-disposition=inline%3B+filename%3DAI_Human_Pose_Estimation_Yoga_Pose_Detec.pdf&Expires=1771161187&Signature=E~mEQ4ioNVE~yScqjTwKaDZAkwTBtWrQU847iGAkjKjCmf2RuZnAB3mYV99IBI7Zu573ed36NlA3Hiz8nbsRYAdKTIOpa~RK1bkZziJ2EhS-YRoZZryJ4vXjvWwQtrBHTBTZ5~l8tuiQC6dMPzeC0UHBao26Ktku086TlDYAFqMpk6~bRZypdYummo3vQswh1WHD1UQOOQe6PfDKJEWf7JyDMp0kYL~eKQvMacKU-7pWCSndlDkkNDEMfDHaPymeluK0vl-hGHNzedPJ-J47ZAcJp0SsF0BN3jE4CH1jY4XE1-rHxe1IPWulG3IRbvT~ecSpeSK-PsvzvIn3lG-BDQ__&Key-Pair-Id=APKAJLOHF5GGSLRBV4ZA)
+* [AI-Based Yoga Pose Estimation for Android 
+Application](https://www.researchgate.net/profile/Dhadkan-Shrestha/publication/383752498_Human_Pose_Estimation_for_Yoga_Using_VGG-19_and_COCO_Dataset_Development_and_Implementation_of_a_Mobile_Application/links/66d913e9fa5e11512c7665e7/[Human-Pose-Estimation-for-Yoga-Using-VGG-19-and-COCO-Dataset-Development-and-Implementation-of-a-Mobile-Application.pdf](https://www.researchgate.net/profile/Dhadkan-Shrestha/publication/383752498_Human_Pose_Estimation_for_Yoga_Using_VGG-19_and_COCO_Dataset_Development_and_Implementation_of_a_Mobile_Application/links/66d913e9fa5e11512c7665e7/Human-Pose-Estimation-for-Yoga-Using-VGG-19-and-COCO-Dataset-Development-and-Implementation-of-a-Mobile-Application.pdf))
+* 
 
 ### Датасеты
 
