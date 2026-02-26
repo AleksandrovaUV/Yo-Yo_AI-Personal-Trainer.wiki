@@ -163,7 +163,8 @@ new_size = (int(w * scale), int(h * scale))
 
 Рисунок n. Тестовый UI интерактивного модуля с предразмеченными точками.
 
-<img src="https://github.com/user-attachments/assets/2799aef2-1346-440b-8104-71c9dc7e46d9" alt="Интерактивный модуль" width="400"/>
+<img src="https://github.com/user-attachments/assets/b2a3d5f9-281d-4626-b52b-ea3054451741" alt="Интерактивный модуль" width="400"/>
+
 
 `Особенную сложность вызвало принятие решения о числе ключевых точек для разметки изображения, так как именно это число играло ключевую роль в решении большинства задач определения и оценки позы человека. Так, например, для классификатора поз в йоге нет необходимости размечать части лица, такие как уголки рта, глаза, уши, а также пальцы рук и ног. Поэтому было принято решение составить список из 23 точек:`
 
@@ -184,7 +185,7 @@ KEYPOINT_NAMES = [
     "left_foot_index", "right_foot_index"
 ]
 ```
-
+При этом любой пользователь может выбрать необходимое для себя число точек.
 
 [Приложение (код)](https://github.com/AleksandrovaUV/Yo-Yo_AI-Personal-Trainer/blob/main/data_annotation/interactive_module.py)
 
@@ -232,7 +233,6 @@ def pck(predicted, real, alpha = 0.05):
 
 `На рзаметку 37 изображений вручную потребовалось 55 минут (~1.5 мин. на одно изображение)`
 
-<img width="1085" height="1312" alt="image" src="https://github.com/user-attachments/assets/b2a3d5f9-281d-4626-b52b-ea3054451741" />
 
 <img width="940" height="1318" alt="image" src="https://github.com/user-attachments/assets/1abbe500-28f5-4c11-bddd-abc7ffa77211" />
 
@@ -255,6 +255,70 @@ def pck(predicted, real, alpha = 0.05):
 >* доля аномальных изображений.
 
 `Для получения самодостаточных и понятных результатов эксперимента, необходимо было произвести ручную разметку группы данных при помощи созданного интерактивного модуля разметки. Эти данные в последствие послужили сравнительным материалом для оценки качества моделей.`
+
+#### Результаты эксперимента
+
+В результате эксперименты были получены
+
+<img width="463" height="325" alt="image" src="https://github.com/user-attachments/assets/706a5038-05ff-4d0d-907a-caa6c4c53023" />
+
+<img width="734" height="107" alt="image" src="https://github.com/user-attachments/assets/debcbb33-2423-4f6e-a832-88d80382f6d1" />
+
+
+```python
+"model": "MediaPipe",
+"avg_time": 0.036375741163889565,
+"fps": 27.49084879108131
+
+"model": "MoveNet",
+"avg_time": 0.03953168247685288,
+"fps": 25.296165944506242
+```
+
+<img width="1005" height="394" alt="image" src="https://github.com/user-attachments/assets/598862bb-e323-4e8b-80a1-88a98bc5ced8" />
+
+<img width="238" height="136" alt="image" src="https://github.com/user-attachments/assets/7da98890-f3f7-493b-b0de-b3b5e261fcbb" />
+
+```python
+worst = df[(df.model == "MediaPipe") & df.pck_05.notna()] \
+           .sort_values("pck_05") \
+           .iloc[1]
+
+visualize_from_file(
+    "MediaPipe",
+    worst.image,
+    preds_by_model_image,
+    gt
+)
+```
+
+<img width="423" height="493" alt="image" src="https://github.com/user-attachments/assets/56a4b484-2413-488f-a2e2-48263b840443" />
+
+<img width="416" height="501" alt="image" src="https://github.com/user-attachments/assets/68690d79-d23b-479d-b1fc-843d244ae538" />
+
+<img width="364" height="498" alt="image" src="https://github.com/user-attachments/assets/53423e06-69e5-4244-9bd9-73707f38b6bb" />
+
+лучшая у медиапайап
+
+<img width="332" height="500" alt="image" src="https://github.com/user-attachments/assets/9d05328c-a597-4bcc-a9ec-76bb4df6bab6" />
+
+<img width="301" height="492" alt="image" src="https://github.com/user-attachments/assets/53ca206f-8fcc-4c96-8cea-1db6115654e8" />
+
+
+худшая
+
+<img width="307" height="502" alt="image" src="https://github.com/user-attachments/assets/347da05a-b635-4a0b-befb-2a84a68b11af" />
+
+<img width="1026" height="557" alt="image" src="https://github.com/user-attachments/assets/3f84b0e3-b8c6-4798-bb70-274e29bef1df" />
+
+<img width="1028" height="572" alt="image" src="https://github.com/user-attachments/assets/bbf85893-5eb7-4091-b529-2b63f9de2470" />
+
+<img width="999" height="562" alt="image" src="https://github.com/user-attachments/assets/9c8780db-5edc-4604-8ef4-8562dc103e74" />
+
+<img width="1036" height="553" alt="image" src="https://github.com/user-attachments/assets/a5dcb4f0-4401-464d-94c2-3c66901b9700" />
+
+
+
 
 ### Предварительная автоматическая разметка
 
@@ -280,6 +344,8 @@ def pck(predicted, real, alpha = 0.05):
       ], ...
 ```
 
+Далее при предзагрузке аннотаций в модуль ручной разметки данных, программа сама сопоставляет найденные точки с теми, что выбрал пользователь.
+
 [Приложение (код)](https://github.com/AleksandrovaUV/Yo-Yo_AI-Personal-Trainer/blob/main/data_annotation/procession_module.py)
 
 ### Автоматическая оценка качества разметки
@@ -287,6 +353,51 @@ def pck(predicted, real, alpha = 0.05):
 Модуль итеративной коррекции обнаруживает аномалии и ошибки через систему правил.
 
 Если на изображении обнаружены аномалии, программа помечает это изображение.
+
+Модуль состоит из трёх частей:
+
+1. Правила проверки (анатомия, геометрия, непрерывность, валидность)
+
+2. Агрегатор нарушений (собирает все найденные проблемы)
+
+3. Классификатор статуса (OK / WARNING / ERROR)
+
+Основные правила:
+
+1. Правила валидности координат (технические ошибки):
+
+> 1. ключевая точка содержит None
+
+> 2. координаты вне диапазона [0, 1]
+
+> 3. координаты NaN
+
+> 4. все точки NaN (модель не сработала)
+
+> 5. слишком много пропусков (>30%)
+
+
+
+2. Правила анатомической геометрии
+
+> 1. локоть должен быть между плечом и запястьем
+
+> 2. колено — между бедром и голенью
+
+> 3. таз — между коленями и плечами
+
+> 4. длина конечности не должна отличаться от средней по датасету > 40%
+
+
+3. Правила углов суставов
+
+> 1. угол в локте ∈ [10°, 170°]
+
+> 2. угол в колене ∈ [10°, 170°]
+
+> 3. угол между бедром и корпусом ∈ [30°, 150°]
+
+
 
 [Приложение (код)](https://github.com/AleksandrovaUV/Yo-Yo_AI-Personal-Trainer/blob/main/data_annotation/iterative_module.py)
 
