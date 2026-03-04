@@ -545,7 +545,7 @@ $$
 \text{ERROR} > \text{WARNING} > \text{OK}.
 ```
 
-<img width="1261" height="1069" alt="image" src="https://github.com/user-attachments/assets/0be0c238-da7b-428b-8b08-d9440cf901ff" />
+<img width="1261" height="1011" alt="image" src="https://github.com/user-attachments/assets/2bdc33b8-ed1a-42b7-b33d-061f9429abe0" />
 
 Такой подход позволяет выявлять ошибки детекции, нереалистичные позы и нарушения структуры скелета в данных.
 
