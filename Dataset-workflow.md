@@ -28,7 +28,7 @@ Target poses:
 My Personal Dataset: [Link](https://www.kaggle.com/datasets/sindevestt/yoga-poses-annotated-dataset)
 Репо с текущим проектом: [Link](https://github.com/AleksandrovaUV/Yo-Yo_AI-Personal-Trainer/tree/main/data_annotation)
 
-# Метод полуавтоматической разметки данных для Human Pose Estimation с использованием предварительного предсказания модели и итеративной коррекции ошибок
+# Метод полуавтоматической разметки данных для Human Pose Estimation с использованием предварительного предсказания модели и итеративной детекции ошибок
 
 ## Введение
 
