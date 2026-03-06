@@ -469,6 +469,8 @@ $$
 p_i''' = R \cdot p_i''
 $$
 
+4. Убеждаемся, что правая сторона всегда справа, а левая - слева.
+
 <img width="802" height="799" alt="image" src="https://github.com/user-attachments/assets/b9b29d7f-2913-4428-864b-e683198b0864" />
 
 <img width="780" height="810" alt="image" src="https://github.com/user-attachments/assets/987586cf-3e74-45a5-97fa-8cc5f4b20b8c" />
@@ -632,27 +634,29 @@ Tree_Pose (59),Tree,4,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,na
 
 Рисунок N. Репорт
 
-<img width="771" height="453" alt="image" src="https://github.com/user-attachments/assets/cf2c61b3-0e1a-4e6d-b3d3-969fec9cba0c" />
+<img src="https://github.com/user-attachments/assets/cf2c61b3-0e1a-4e6d-b3d3-969fec9cba0c" alt="image" width="400"/>
 
 Рисунок N. Матрица ошибок
 
-<img width="838" height="719" alt="image" src="https://github.com/user-attachments/assets/873a6c0a-a1dc-4825-a291-b5ff6c784fed" />
+<img src="https://github.com/user-attachments/assets/873a6c0a-a1dc-4825-a291-b5ff6c784fed" alt="image" width="400"/>
+
+Исходя из анализа, класс 3 (Mountain) распознается программой хуже всего с Recall = 0.05. Модель почти никогда не угадывает этот класс. Вероятно это связано с тем, что для этой позы слишком мало данных. Классы 1, 2, 5, 6 (Cat, Downward Dog, Upward Bow, Upward Dog) -- средние с Recall = 0.46–0.56, модель путает их между собой. Классы 0 и 4 (Bound Angle, Tree) — отличные с Recall 1.00 и 0.92. Эти позы модель понимает хорошо.
 
 Рассмотрим примеры ошибок:
 
 <img src="https://github.com/user-attachments/assets/a70b0f8a-36ee-4332-b6df-d93f2ac1d384" alt="image" width="400"/>
 
+<img src="https://github.com/user-attachments/assets/504a837e-ae77-4f1e-a463-a97dd590bb05" alt="image" width="400"/>
 
-![Cat_Cow_Pose (15)](https://github.com/user-attachments/assets/504a837e-ae77-4f1e-a463-a97dd590bb05)
+Ghtl
 
-<img width="1021" height="800" alt="image" src="https://github.com/user-attachments/assets/fa4e7a70-f6e8-4290-8a0b-a5c25f3ba82c" />
+<img src="https://github.com/user-attachments/assets/640f1d6e-c9a5-4ed7-9763-864427dcef91" alt="image" width="400"/>
 
-<img width="1025" height="797" alt="image" src="https://github.com/user-attachments/assets/640f1d6e-c9a5-4ed7-9763-864427dcef91" />
+<img src="https://github.com/user-attachments/assets/62a30d55-4418-4f8b-934c-a5f12c629712" alt="image" width="400"/>
 
-![Upward_Bow_Pose (20)](https://github.com/user-attachments/assets/62a30d55-4418-4f8b-934c-a5f12c629712)
+Следующий шаг заключался в улучшении результатов модели.
 
-
-
+В первую очередь были сохранены все изображения с графами для проведения визуального осмотра. Далее были проведены 
 
 ## Над чем можно работать дальше
 
