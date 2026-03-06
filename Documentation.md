@@ -638,6 +638,22 @@ Tree_Pose (59),Tree,4,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,na
 
 <img width="838" height="719" alt="image" src="https://github.com/user-attachments/assets/873a6c0a-a1dc-4825-a291-b5ff6c784fed" />
 
+Рассмотрим примеры ошибок:
+
+<img src="https://github.com/user-attachments/assets/a70b0f8a-36ee-4332-b6df-d93f2ac1d384" alt="image" width="400"/>
+
+
+![Cat_Cow_Pose (15)](https://github.com/user-attachments/assets/504a837e-ae77-4f1e-a463-a97dd590bb05)
+
+<img width="1021" height="800" alt="image" src="https://github.com/user-attachments/assets/fa4e7a70-f6e8-4290-8a0b-a5c25f3ba82c" />
+
+<img width="1025" height="797" alt="image" src="https://github.com/user-attachments/assets/640f1d6e-c9a5-4ed7-9763-864427dcef91" />
+
+![Upward_Bow_Pose (20)](https://github.com/user-attachments/assets/62a30d55-4418-4f8b-934c-a5f12c629712)
+
+
+
+
 ## Над чем можно работать дальше
 
 Интеграция Sequence‑моделей поверх поз (LSTM / Transformer) для учитывания динамики (вход/выход в позу, плавность).
