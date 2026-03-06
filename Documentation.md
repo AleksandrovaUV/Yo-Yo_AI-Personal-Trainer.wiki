@@ -561,10 +561,82 @@ train
 
 В текущем проекте была выбрана стратегия GCN -> MLP, где графовая сверточная сеть извлекает структурные признаки из набора точек, а перцептрон производит классификацию по получившемуся эмбеддингу.
 
+Модель использует два слоя GCNConv, каждый из которых агрегирует информацию от соседей по графу и обновляет представление каждого узла, применяя функцию активации ReLU. После этого происходит пуллинг графа для удобства дальнейшей классификации. Далее два линейных слоя обрабатывают вектор и классифицируют позу.
+
+```python
+class YogaGCN(nn.Module):
+    def __init__(self, in_channels, edge_dim, num_classes):
+        super().__init__()
+        self.conv1 = GCNConv(in_channels, 64)
+        self.conv2 = GCNConv(64, 64)
+        self.lin1 = nn.Linear(64, 32)
+        self.lin2 = nn.Linear(32, num_classes)
+
+    def forward(self, x, edge_index, batch):
+        x = self.conv1(x, edge_index).relu()
+        x = self.conv2(x, edge_index).relu()
+        x = global_mean_pool(x, batch)
+        x = self.lin1(x).relu()
+        return self.lin2(x)
+```
+
+Цикл обучения:
+Модель переводится в режим обучения. Для каждого батча:
+
+* обнуляются градиенты,
+* делается прямой проход: `out = model(batch.x, batch.edge_index, batch.batch)`
+* вычисляется кросс-энтропия: `loss = F.cross_entropy(out, batch.y)`
+* обратное распространение: `loss.backward()`
+* шаг оптимизатора: `optimizer.step()`
+
+Где:
+
+* batch.x — признаки узлов всех графов в батче,
+* batch.edge_index — список рёбер,
+* batch.batch — индексы, указывающие, какой узел к какому графу относится,
+* batch.y — метки классов.
+
 Проблема, с которой столкнулась: при обучении модели GCN на нескольких эпохах, ошибка loss неопознавалась и, соответственно, модель не проходила обучение. Эта ошибка могла быть связана с несколькими причинами: наличие пропущенных данных или неверная нормализация. Проведя диагностику, стало ясно, что в данных присутствовали не удаленные пропущенные значения.
 
 ```python
+node_features has NaN: True
+edge_features has NaN: True
+labels: [0 1 2 3 4 5 6]
 
+node_features has NaN: True
+edge_features has NaN: True
+labels: [0 1 2 3 4 5 6]
+
+node_features has NaN: True
+edge_features has NaN: True
+labels: [0 1 2 3 4 5 6]
+```
+
+То есть чистка данных не была завершена успешно. Для того, чтобы это исправить, обновим функцию, обрабатывающую датасет, добавив туда заполнение координат отсутствующих точек nan. Далее, перед процедурой нормализации заменяем пропуски на среднее по всем точкам.
+
+```python
+mean_x = np.nanmean(kps[:,0])
+mean_y = np.nanmean(kps[:,1])
+kps[:,0] = np.nan_to_num(kps[:,0], nan=mean_x)
+kps[:,1] = np.nan_to_num(kps[:,1], nan=mean_y)
+
+```
+
+После изменений, однако, пустующие данные остались в одном из наборов, что дало повод еще раз пересмотреть обработку данных. Выяснив, какой именно элемент датасета отображался некорректно, было решено его удалить, так как этот элемент оказался аномальным:
+
+```python
+Tree_Pose (59),Tree,4,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan
+```
+
+И действительно, теперь обработка ошибки прошла успешно. При 50 эпохах, точность модели составила 60%, что не является высоким показателем, однако демонстрирует, что обучение было успешным. Далее был проведен анализ работы.
+
+Рисунок N. Репорт
+
+<img width="771" height="453" alt="image" src="https://github.com/user-attachments/assets/cf2c61b3-0e1a-4e6d-b3d3-969fec9cba0c" />
+
+Рисунок N. Матрица ошибок
+
+<img width="838" height="719" alt="image" src="https://github.com/user-attachments/assets/873a6c0a-a1dc-4825-a291-b5ff6c784fed" />
 
 ## Над чем можно работать дальше
 
