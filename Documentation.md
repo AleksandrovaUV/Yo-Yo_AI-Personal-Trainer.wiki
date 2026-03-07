@@ -419,6 +419,9 @@ $$\begin{aligned}
 
 Значение OKS лежит в диапазоне от 0 до 1: чем оно выше, тем точнее локализация ключевых точек.
 
+#### Prevision, Recall, Accuracy
+
+
 ### Датасеты
 
 <img width="490" height="400" alt="image" src="https://github.com/user-attachments/assets/cfdf54be-5753-498b-b208-6038f89c0ea8" />
@@ -614,7 +617,7 @@ edge_features has NaN: True
 labels: [0 1 2 3 4 5 6]
 ```
 
-То есть чистка данных не была завершена успешно. Для того, чтобы это исправить, обновим функцию, обрабатывающую датасет, добавив туда заполнение координат отсутствующих точек nan. Далее, перед процедурой нормализации заменяем пропуски на среднее по всем точкам.
+То есть чистка данных не была завершена успешно. Для того, чтобы это исправить, функция, обрабатывающая датасет, была обновлена путем добавления туда координат для отсутствующих точек nan. Далее, перед процедурой нормализации пропуски были заменены на среднее по всем точкам.
 
 ```python
 mean_x = np.nanmean(kps[:,0])
@@ -642,6 +645,11 @@ Tree_Pose (59),Tree,4,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,na
 
 Исходя из анализа, класс 3 (Mountain) распознается программой хуже всего с Recall = 0.05. Модель почти никогда не угадывает этот класс. Вероятно это связано с тем, что для этой позы слишком мало данных. Классы 1, 2, 5, 6 (Cat, Downward Dog, Upward Bow, Upward Dog) -- средние с Recall = 0.46–0.56, модель путает их между собой. Классы 0 и 4 (Bound Angle, Tree) — отличные с Recall 1.00 и 0.92. Эти позы модель понимает хорошо.
 
+<img width="1493" height="961" alt="image" src="https://github.com/user-attachments/assets/dfb0316c-c40d-42fc-8714-ae42c8febcd8" />
+
+<img width="972" height="776" alt="image" src="https://github.com/user-attachments/assets/f8801ee9-e0ab-45fd-8fdc-547f752c5bc1" />
+
+
 Рассмотрим примеры ошибок:
 
 <img src="https://github.com/user-attachments/assets/a70b0f8a-36ee-4332-b6df-d93f2ac1d384" alt="image" width="400"/>
@@ -654,9 +662,50 @@ Ghtl
 
 <img src="https://github.com/user-attachments/assets/62a30d55-4418-4f8b-934c-a5f12c629712" alt="image" width="400"/>
 
+Было принято решение углубить сеть, добавив dropout, увеличив число слоев и нейронов. Число эпох было увеличено до 200.
+
+```python
+class YogaGCN(nn.Module):
+    def __init__(self, in_channels, edge_dim, num_classes):
+        super().__init__()
+        self.conv1 = GCNConv(in_channels, 128)
+        self.conv2 = GCNConv(128, 128)
+        self.conv3 = GCNConv(128, 128)
+        self.lin1 = nn.Linear(128, 64)
+        self.lin2 = nn.Linear(64, num_classes)
+        self.dropout = nn.Dropout(0.3)
+
+    def forward(self, x, edge_index, batch):
+        x = self.conv1(x, edge_index).relu()
+        x = self.dropout(x)
+        x = self.conv2(x, edge_index).relu()
+        x = self.dropout(x)
+        x = global_mean_pool(x, batch)
+        x = self.lin1(x).relu()
+        return self.lin2(x)
+```
+
+После преобразований точность выросла до 78%. Точность и полнота каждого класса стабилизировалась и вышла за пределы случайного определения классов (то есть стала больше 50% для каждого класса), особенно для 3 класса с приростом около 65%, что дало положительную динамику:
+
+<img src="https://github.com/user-attachments/assets/25db989c-2b55-4316-bde2-7ae3e392b9bf" alt="image" width="400"/>
+
+Матрица ошибок также демонстрировала удовлетворительные результаты.
+
+<img src="https://github.com/user-attachments/assets/c52394df-6019-4034-bdbc-b6d0cf3639db" alt="image" width="400"/>
+
+
+Рисунок N. Calibration Curve
+
+<img width="1001" height="838" alt="image" src="https://github.com/user-attachments/assets/daafb3ec-1a5f-4912-8d5c-c552acd4695b" />
+
+График отображает связь между предсказанными вероятностями ( $P_g = \frac{1}{l}\sum_{i=1}^{l}(p_i)$ ) и фактической частотой успехов (эмпиричекая вероятность: $E_g=\frac{p_g}{p_g+n_g}$ , где pg-). В данном случае участки кривой нестабильны, демонстрируя как существенное занижение вероятности событий (для класса 0), так и завышение вероятности (для классов 1, 4, 5, 6)
+
+
+
+
 Следующий шаг заключался в улучшении результатов модели.
 
-В первую очередь были сохранены все изображения с графами для проведения визуального осмотра. Далее были проведены 
+В первую очередь были сохранены все изображения с графами для проведения визуального осмотра. Далее были проведено улучшение нормализации.
 
 ## Над чем можно работать дальше
 
