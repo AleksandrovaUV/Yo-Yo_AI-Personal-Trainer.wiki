@@ -696,7 +696,7 @@ class YogaGCN(nn.Module):
 
 Рисунок N. Calibration Curve
 
-<img width="1001" height="838" alt="image" src="https://github.com/user-attachments/assets/daafb3ec-1a5f-4912-8d5c-c552acd4695b" />
+<img src="https://github.com/user-attachments/assets/daafb3ec-1a5f-4912-8d5c-c552acd4695b" alt="image" width="400"/>
 
 График отображает связь между предсказанными вероятностями ( $P_g = \frac{1}{l}\sum_{i=1}^{l}(p_i)$ ) и фактической частотой успехов (эмпиричекая вероятность: $E_g=\frac{p_g}{p_g+n_g}$ , где pg-). В данном случае участки кривой нестабильны, демонстрируя как существенное занижение вероятности событий (для класса 0), так и завышение вероятности (для классов 1, 4, 5, 6)
 
