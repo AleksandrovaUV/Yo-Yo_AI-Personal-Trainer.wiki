@@ -545,7 +545,7 @@ $$
 \text{ERROR} > \text{WARNING} > \text{OK}.
 ```
 
-<img width="1261" height="1011" alt="image" src="https://github.com/user-attachments/assets/2bdc33b8-ed1a-42b7-b33d-061f9429abe0" />
+<img src="https://github.com/user-attachments/assets/2bdc33b8-ed1a-42b7-b33d-061f9429abe0" alt="Пример пользовательской разметки" width="400"/>
 
 Такой подход позволяет выявлять ошибки детекции, нереалистичные позы и нарушения структуры скелета в данных.
 
