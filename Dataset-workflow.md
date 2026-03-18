@@ -551,6 +551,15 @@ $$
 
 [Приложение (код)](https://github.com/AleksandrovaUV/Yo-Yo_AI-Personal-Trainer/blob/main/data_annotation/iterative_module.py)
 
+### Итеративная проверка
+
+Для своевременного исправления найденных ошибок была внедрена функция повторной (итеративной) проверки качества разметки при помощи функциональной кнопки "Check". Функция позволяет повторно обнаружить ошибки (если они есть) для дальнейшего анализа.
+
+<img src="https://github.com/user-attachments/assets/faeae6fd-a3af-4cf7-8050-683f3d6ca741" alt="Пример пользовательской разметки" width="400"/>
+
+<img src="https://github.com/user-attachments/assets/8cc40a60-9bb1-4d0f-a8f3-bf56ef9dbca9" alt="Пример пользовательской разметки" width="400"/>
+
+
 
 ## Эксперимент
 
